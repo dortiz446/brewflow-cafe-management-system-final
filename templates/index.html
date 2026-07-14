@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrewFlow Café Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="loginView" class="login-shell">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="brand-mark">BF</div>
+      <p class="eyebrow">Sunrise Café Operations</p>
+      <h1 id="loginTitle">Welcome to BrewFlow</h1>
+      <p class="muted">Sign in to manage orders, kitchen tickets, payments, inventory, and reports.</p>
+      <form id="loginForm">
+        <label>Username<input id="username" autocomplete="username" value="manager" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" value="Brew123!" required></label>
+        <button class="primary wide" type="submit">Log In</button>
+        <button class="ghost wide" type="button" id="clearLogin">Clear</button>
+      </form>
+      <div class="demo-box"><strong>Demo account:</strong> manager / Brew123!</div>
+    </section>
+    <aside class="login-visual">
+      <div class="visual-content">
+        <span class="pill">Fast orders</span><span class="pill">Clear kitchen flow</span><span class="pill">Live inventory</span>
+        <h2>One connected workflow from first click to final receipt.</h2>
+        <p>Designed for the natural pace of a busy café.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">BF</span><div><strong>BrewFlow</strong><small>Sunrise Café</small></div></div>
+      <nav id="nav">
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="orders">New Order</button>
+        <button data-view="kitchen">Kitchen Queue</button>
+        <button data-view="payments">Payment & Receipt</button>
+        <button data-view="inventory">Inventory</button>
+        <button data-view="reports">Reports</button>
+        <button data-view="audit">Audit Trail</button>
+      </nav>
+      <div class="sidebar-footer"><button id="logoutBtn" class="ghost dark">Log Out</button></div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div><p class="eyebrow" id="pageEyebrow">Operational overview</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="user-chip"><span id="userInitial">M</span><div><strong id="userName">Morgan Manager</strong><small id="userRole">Manager</small></div></div>
+      </header>
+
+      <section id="dashboard" class="view active-view">
+        <div class="metric-grid">
+          <article class="metric"><span>Active Orders</span><strong id="metricActive">0</strong><small>Currently in workflow</small></article>
+          <article class="metric"><span>Completed Today</span><strong id="metricCompleted">0</strong><small>Ready, completed, or paid</small></article>
+          <article class="metric"><span>Daily Sales</span><strong id="metricSales">$0.00</strong><small>Recorded payments</small></article>
+          <article class="metric alert"><span>Low Stock</span><strong id="metricLow">0</strong><small>At or below threshold</small></article>
+        </div>
+        <div class="two-col">
+          <article class="panel"><div class="panel-head"><h2>Recent Orders</h2><button class="link-btn" data-jump="orders">Create order</button></div><div id="recentOrders" class="list"></div></article>
+          <article class="panel"><div class="panel-head"><h2>Best-Selling Items</h2><button class="link-btn" data-jump="reports">View report</button></div><div id="bestSellers" class="rank-list"></div></article>
+        </div>
+      </section>
+
+      <section id="orders" class="view">
+        <div class="order-layout">
+          <article class="panel menu-panel">
+            <div class="panel-head"><div><h2>Menu</h2><p class="muted">Select items to build the current order.</p></div><input id="menuSearch" placeholder="Search menu" aria-label="Search menu"></div>
+            <div id="categoryFilters" class="filter-row"></div>
+            <div id="menuGrid" class="menu-grid"></div>
+          </article>
+          <aside class="panel cart-panel">
+            <div class="panel-head"><div><p class="eyebrow">Current order</p><h2 id="draftNumber">New ticket</h2></div><button class="link-btn" id="clearCart">Clear</button></div>
+            <div id="cartItems" class="cart-items"></div>
+            <label class="notes-label">Order notes<textarea id="orderNotes" placeholder="Example: oat milk, croissant warmed"></textarea></label>
+            <div class="totals"><div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div><span>Tax (7%)</span><strong id="tax">$0.00</strong></div><div class="grand"><span>Total</span><strong id="total">$0.00</strong></div></div>
+            <button id="submitOrder" class="primary wide">Submit to Kitchen</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="kitchen" class="view"><article class="panel"><div class="panel-head"><div><h2>Kitchen Ticket Queue</h2><p class="muted">Orders are shown in submission sequence with preparation notes.</p></div><button id="refreshKitchen" class="ghost">Refresh</button></div><div id="kitchenBoard" class="ticket-grid"></div></article></section>
+
+      <section id="payments" class="view">
+        <div class="two-col">
+          <article class="panel"><div class="panel-head"><div><h2>Ready for Payment</h2><p class="muted">Select a ready or completed order.</p></div><button id="refreshPayments" class="ghost">Refresh</button></div><div id="paymentOrders" class="list"></div></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">Checkout</p><h2 id="payOrderTitle">Select an order</h2></div></div><div id="payOrderDetails" class="empty-state">No order selected.</div><div id="paymentForm" class="hidden"><label>Payment method<select id="paymentMethod"><option>Card</option><option>Cash</option><option>Mobile</option></select></label><label>Amount received<input id="paymentAmount" type="number" step="0.01" min="0"></label><button id="completePayment" class="primary wide">Complete Payment</button></div></article>
+        </div>
+      </section>
+
+      <section id="inventory" class="view"><article class="panel"><div class="panel-head"><div><h2>Inventory & Low-Stock Alerts</h2><p class="muted">Items at or below reorder level are highlighted.</p></div><button id="refreshInventory" class="ghost">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Type</th><th>Quantity</th><th>Reorder Level</th><th>Status</th></tr></thead><tbody id="inventoryTable"></tbody></table></div></article></section>
+
+      <section id="reports" class="view"><article class="panel"><div class="panel-head"><div><h2>Daily Sales Summary</h2><p class="muted">Prototype management report generated from current transaction data.</p></div><button id="refreshReport" class="ghost">Generate</button></div><div id="reportCards" class="metric-grid compact"></div></article></section>
+
+      <section id="audit" class="view"><article class="panel"><div class="panel-head"><div><h2>Audit Trail</h2><p class="muted">Important login, order, payment, status, inventory, and access events.</p></div><button id="refreshAudit" class="ghost">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Date/Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead><tbody id="auditTable"></tbody></table></div></article></section>
+    </section>
+  </div>
+
+  <dialog id="receiptDialog"><div class="receipt"><div class="receipt-head"><span class="brand-mark small">BF</span><div><h2>Sunrise Café</h2><p>Payment Receipt</p></div></div><div id="receiptBody"></div><button id="closeReceipt" class="primary wide">Done</button></div></dialog>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
