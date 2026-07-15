@@ -66,3 +66,24 @@ The BrewFlow prototype supports one complete café workflow:
 
 The interface emphasizes speed, order accuracy, visible status progression, error prevention, role clarity, and synchronized operational information.
 
+## Functional Testing Documentation
+
+The Deliverable 5 testing package contains 15 functional test cases covering:
+
+- Successful and unsuccessful login
+- Disabled-account validation
+- Role-based access restrictions
+- Dashboard data
+- Empty-order validation
+- Order creation and total calculations
+- Kitchen status progression
+- Payment workflow guards
+- Insufficient-payment validation
+- Receipt generation
+- Inventory deductions and low-stock alerts
+- Duplicate-payment prevention
+- Audit logging
+- Logout and session protection
+
+The documented execution result is 15 passed and 0 failed.
+
