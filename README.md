@@ -49,3 +49,20 @@ BrewFlow Café Management System is a web-based café operations and point-of-sa
 
 This repository preserves the source code, documentation, feature branches, commits, and merge history used to prepare the final CEN4021 Software Engineering II submission.
 
+## Implemented User Journey
+
+The BrewFlow prototype supports one complete café workflow:
+
+1. Authenticate an authorized employee.
+2. Review dashboard activity and low-stock alerts.
+3. Capture the customer order and preparation notes.
+4. Submit the ticket to the kitchen queue.
+5. Advance the order through preparation statuses.
+6. Record payment and generate a receipt.
+7. Reduce linked inventory quantities.
+8. Review reports and the audit trail.
+
+## UX Design Priorities
+
+The interface emphasizes speed, order accuracy, visible status progression, error prevention, role clarity, and synchronized operational information.
+
